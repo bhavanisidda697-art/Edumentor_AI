@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Assessment | EduMentor AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f4fc;
+            color: #26345c;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .assessment-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .assessment-container h2 {
+            text-align: center;
+            color: #263b80;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #263b80;
+            font-size: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 46px;
+            padding: 12px;
+            border: 1px solid #ccd5e8;
+            border-radius: 7px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4263eb;
+            box-shadow: 0 0 0 3px rgba(66,99,235,0.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #263b80;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #4263eb;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #263b80;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .assessment-container {
+                margin: 20px 12px;
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>EduMentor AI</h1>
+    <p>Your Personalized Learning Space</p>
+</header>
+
+<div class="assessment-container">
+
+    <h2>Student Assessment Form</h2>
+
+    <p class="description">
+        Enter your academic details to discover your learning level.
+    </p>
+
+    <form action="{{ url_for('assess') }}" method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Subject</label>
+                <input type="text" name="subject"
+                       placeholder="Enter subject" required>
+            </div>
+
+            <div class="form-group">
+                <label>Score (%)</label>
+                <input type="number" name="score"
+                       min="0" max="100" step="any" required>
+            </div>
+
+            <div class="form-group">
+                <label>Daily Study Hours</label>
+                <input type="number" name="hours"
+                       min="0" max="24" step="any" required>
+            </div>
+
+            <div class="form-group">
+                <label>Attendance (%)</label>
+                <input type="number" name="attendance"
+                       min="0" max="100" step="any" required>
+            </div>
+
+            <div class="form-group">
+                <label>Assignment Completion (%)</label>
+                <input type="number"
+                       name="assignment_completion"
+                       min="0" max="100" step="any" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Assessment
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

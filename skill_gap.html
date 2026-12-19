@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gap Analysis | EduMentor AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fb;
+        }
+
+        .skill-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #263b80;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+        }
+
+        .skill-card {
+            padding: 20px;
+            margin: 20px 0;
+            background: #f5f7ff;
+            border-radius: 10px;
+        }
+
+        .progress {
+            height: 14px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4263eb;
+        }
+
+        .skill-button {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #263b80;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="skill-container">
+
+    <h1>AI-Based Skill Gap Analysis</h1>
+
+    <p class="subtitle">
+        Understand your strengths and identify areas for improvement.
+    </p>
+
+    {% for skill in skills %}
+
+    <div class="skill-card">
+
+        <h3>{{ skill.name }}</h3>
+
+        <p>Current Score: {{ skill.score }}%</p>
+
+        <p>Status: <strong>{{ skill.status }}</strong></p>
+
+       <div class="progress-fill"
+     data-score="{{ skill.score | int }}">
+</div>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <p>No skill gap data available yet.</p>
+
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}" class="skill-button">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

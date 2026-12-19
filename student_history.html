@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Assessment History | EduMentor AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4fc;
+            color: #26345c;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #263b80;
+            margin-bottom: 25px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            border: 1px solid #d7deed;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background: #dce8ff;
+            color: #263b80;
+        }
+
+        tr:nth-child(even) {
+            background: #f5f7fc;
+        }
+
+        tr:hover {
+            background: #edf2ff;
+        }
+
+        .level {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e5edff;
+            color: #263b80;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #263b80;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .back-btn:hover {
+            background: #4263eb;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>EduMentor AI</h1>
+    <p>Student Academic Records</p>
+</header>
+
+<main class="container">
+
+    <h2>Student Assessment History</h2>
+
+    {% if students %}
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Study Hours</th>
+                    <th>Attendance</th>
+                    <th>Assignment Completion</th>
+                    <th>Predicted Learning</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student['name'] }}</td>
+                    <td>{{ student['subject'] }}</td>
+                    <td>{{ student['score'] }}%</td>
+                    <td>{{ student['hours'] }}</td>
+                    <td>
+                        {{ student['attendance'] if student['attendance'] is not none else '-' }}
+                    </td>
+                    <td>
+                        {{ student['assignment_completion'] if student['assignment_completion'] is not none else '-' }}
+                    </td>
+                    <td>
+                        <span class="level">
+                            {{ student['learning_level'] if student['learning_level'] else 'Pending' }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Assessment Records Found</h3>
+            <p>Complete your first assessment to see your history here.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

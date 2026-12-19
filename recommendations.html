@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recommendations | EduMentor AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fb;
+        }
+
+        .recommend-container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b80;
+        }
+
+        .recommend-card {
+            background: #f3f6ff;
+            padding: 20px;
+            margin: 18px 0;
+            border-left: 5px solid #4263eb;
+            border-radius: 10px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #263b80;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="recommend-container">
+
+    <h1>🤖 AI Learning Recommendations</h1>
+
+    {% if student %}
+
+        <h3>Student: {{ student['name'] }}</h3>
+        <p>Subject: {{ student['subject'] }}</p>
+        <p>Learning Level: {{ student['learning_level'] }}</p>
+
+        <h2>Personalized Suggestions</h2>
+
+        {% for item in recommendations %}
+            <div class="recommend-card">
+                <p>{{ item }}</p>
+            </div>
+        {% endfor %}
+
+    {% else %}
+
+        <h3>No assessment found.</h3>
+        <p>Please complete a learning assessment first.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-button">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

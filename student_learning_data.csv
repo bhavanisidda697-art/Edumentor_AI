@@ -1,0 +1,15 @@
+score,study_hours,attendance,assignment_completion,learning_level
+25,1,45,30,Beginner
+35,2,55,40,Beginner
+45,2,60,50,Intermediate
+55,3,70,60,Intermediate
+65,3,75,70,Intermediate
+75,4,85,80,Advanced
+85,5,90,90,Advanced
+95,6,98,100,Advanced
+30,1,50,35,Beginner
+50,2,65,55,Intermediate
+80,5,88,85,Advanced
+40,1,55,45,Beginner
+60,3,72,65,Intermediate
+90,5,95,95,Advanced

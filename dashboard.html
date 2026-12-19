@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduMentor AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <header>
+        <h1>EduMentor AI Dashboard</h1>
+        <p>Your Personalized Learning Space</p>
+    </header>
+
+    <main class="container">
+        <h2>Welcome, Student!</h2>
+        <p>Choose what you want to explore today.</p>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>📚 Learning Assessment</h3>
+                <p>Understand your current knowledge and skills.</p>
+                <a href="{{ url_for('assessment') }}" class="start-btn">
+    Start Assessment
+</a>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Skill Gap Analysis</h3>
+                <p>Identify the skills you need to improve.</p>
+                <a href="{{ url_for('skill_gap') }}" class="start-btn">
+    Explore Skills
+</a>
+            </div>
+
+            <div class="card">
+                <h3>🤖 AI Recommendations</h3>
+                <p>Get personalized learning suggestions.</p>
+                <a href="{{ url_for('recommendations') }}" class="start-btn">
+    View Recommendations
+</a>
+            </div>
+
+            <div class="card">
+    <h3>📊 Student Assessment History</h3>
+    <p>View all previous student assessment records.</p>
+
+    <a href="{{ url_for('student_history') }}"
+       class="start-btn">
+        View Assessment History
+    </a>
+</div>
+
+        </div>
+
+        <a href="/" class="back-btn">Back to Home</a>
+
+    </main>
+
+</body>
+</html>
